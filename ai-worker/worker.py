@@ -35,6 +35,7 @@ def process_asset(object_name):
 
     try:
         embedding = None
+        media_embedding = None
 
         if MODE == "local":
             time.sleep(2)
@@ -93,17 +94,45 @@ def process_asset(object_name):
             )
             embedding = str(response.embeddings[0].values)
 
+            if asset["mime_type"] in (
+                "image/jpeg", "image/png", "image/webp"
+            ):
+                try:
+                    media_response = client.models.embed_content(
+                        model="gemini-embedding-2",
+                        contents=[
+                            types.Content(parts=[
+                                types.Part.from_uri(
+                                    file_uri=uri,
+                                    mime_type=asset["mime_type"]
+                                )
+                            ])
+                        ],
+                        config=types.EmbedContentConfig(
+                            output_dimensionality=1408
+                        )
+                    )
+                    values = media_response.embeddings[0].values
+                    if len(values) != 1408:
+                        raise ValueError("Unexpected embedding dimensions")
+                    media_embedding = str(values)
+                    print("Media embedding generated:", len(values), flush=True)
+                except Exception as error:
+                    print("Media embedding failed:", error, flush=True)
+
         with db() as conn:
             conn.execute("""
                 UPDATE assets SET status='Completed',
                 summary=%s, tags=%s, analysis=%s,
-                text_embedding=%s::vector, error=NULL
+                text_embedding=%s::vector,
+                multimodal_embedding=%s::vector, error=NULL
                 WHERE id=%s
             """, (
                 str(result.get("summary", "")),
                 Jsonb(result.get("tags", [])),
                 Jsonb(result),
                 embedding,
+                media_embedding,
                 asset["id"]
             ))
 
