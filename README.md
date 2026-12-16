@@ -118,7 +118,7 @@ Background processing service: `muse-worker`
 
 Live application:
 
-https://muse-app-370155115519.us-central1.run.app
+[https://muse-app-370155115519.us-central1.run.app](https://muse-app-370155115519.us-central1.run.app?utm_source=chatgpt.com)
 
 The deployed application requires authorized access through Google Cloud IAM.
 
