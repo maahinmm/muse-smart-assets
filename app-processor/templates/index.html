@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>muse. | Your creative space</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside>
+    <h1>muse<span>.</span></h1>
+    <p class="small">CREATE WITH INTENTION.</p>
+    <nav>
+        <button onclick="show('overview')">✳ Overview</button>
+        <button onclick="show('boards')">♡ Moodboards</button>
+        <button onclick="show('studio')">✎ Caption Studio</button>
+        <button onclick="show('identity')">◉ Brand Kit</button>
+        <button onclick="show('plans')">✧ Membership</button>
+    </nav>
+    <p class="footer">Made for the creatively curious.</p>
+</aside>
+
+<main>
+<section id="overview">
+    <p class="eyebrow">YOUR CREATIVE WORKSPACE</p>
+    <h2>Hello, creator.</h2>
+    <p>A little more creating, a little less organizing.</p>
+
+    <div class="stats">
+        <article><p>Total assets</p><strong id="total">0</strong></article>
+        <article><p>Processed</p><strong id="completed">0</strong></article>
+        <article><p>In progress</p><strong id="pending">0</strong></article>
+    </div>
+
+    <div class="panel upload">
+        <h3>Make room for inspiration.</h3>
+        <p>Images, documents and voice notes, all in one place.</p>
+        <input type="file" id="file" accept=".jpg,.jpeg,.png,.pdf,.mp3,.wav">
+        <button class="primary" onclick="upload()">Upload asset</button>
+        <p id="message"></p>
+    </div>
+
+    <div class="search">
+        <input id="query" placeholder="Find what inspires you...">
+        <button class="primary" onclick="searchAssets()">Search</button>
+        <button onclick="loadAssets()">Reset</button>
+    </div>
+
+    <h3>Your creative library</h3>
+    <div id="assets" class="asset-grid"></div>
+</section>
+
+<section id="boards" hidden>
+    <p class="eyebrow">MUSE. BOARDS</p>
+    <h2>Bring your ideas together.</h2>
+    <div class="panel">
+        <input id="boardName" placeholder="Name your moodboard">
+        <button class="primary" onclick="createBoard()">Create moodboard</button>
+    </div>
+    <div class="panel">
+        <h3>Add an asset</h3>
+        <select id="boardSelect"></select>
+        <select id="assetSelect"></select>
+        <button class="primary" onclick="addToBoard()">Add to moodboard</button>
+    </div>
+    <div id="boardList" class="asset-grid"></div>
+</section>
+
+<section id="studio" hidden>
+    <p class="eyebrow">MUSE. STUDIO</p>
+    <h2>Less overthinking, more creating.</h2>
+    <div class="panel">
+        <label>What's your content about?</label>
+        <textarea id="idea" placeholder="A little Sunday coffee date..."></textarea>
+        <label>Choose your vibe</label>
+        <select id="tone">
+            <option>Casual</option>
+            <option>Editorial</option>
+            <option>Playful</option>
+            <option>Professional</option>
+        </select>
+        <button class="primary" onclick="generateCaption()">Generate captions</button>
+        <pre id="captionResult"></pre>
+    </div>
+</section>
+
+<section id="identity" hidden>
+    <p class="eyebrow">MUSE. IDENTITY</p>
+    <h2>Your brand, your identity.</h2>
+    <div class="panel">
+        <label>Brand name</label>
+        <input id="brandName" placeholder="Your brand">
+        <label>Brand voice</label>
+        <input id="brandTone" placeholder="Warm, minimal, playful">
+        <label>Target audience</label>
+        <input id="audience" placeholder="Creative young adults">
+        <label>Brand colors</label>
+        <input id="colors" placeholder="Sage, cream, blush">
+        <button class="primary" onclick="saveBrand()">Save brand kit</button>
+        <p id="brandMessage"></p>
+    </div>
+</section>
+
+<section id="plans" hidden>
+    <p class="eyebrow">GROW WITH MUSE.</p>
+    <h2>A space for every creator.</h2>
+    <p>Proposed membership plans for future commercialization.</p>
+    <div class="stats">
+        <article><h3>The Starter</h3><strong>$0</strong><p>20 monthly uploads<br>Basic analysis<br>One moodboard</p></article>
+        <article><h3>The Creator</h3><strong>$9/mo</strong><p>200 monthly uploads<br>Caption Studio<br>Personal brand kit</p></article>
+        <article><h3>The Studio</h3><strong>$19/mo</strong><p>1,000 monthly uploads<br>Advanced search<br>Multiple brand kits</p></article>
+    </div>
+    <p>Concept pricing only. No payments are collected.</p>
+</section>
+</main>
+<script src="/static/script.js"></script>
+</body>
+</html>

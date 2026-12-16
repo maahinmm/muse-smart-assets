@@ -1,0 +1,41 @@
+services:
+  postgres-db:
+    build: ./database
+    environment:
+      POSTGRES_DB: muse
+      POSTGRES_USER: muse
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U muse -d muse -h 127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app-processor:
+    build: ./app-processor
+    env_file: .env
+    ports:
+      - "8085:8080"
+    volumes:
+      - shared-uploads:/app/uploads:delegated
+    shm_size: '2gb'
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+
+  ai-worker:
+    build: ./ai-worker
+    env_file: .env
+    command: ["python", "worker.py"]
+    volumes:
+      - shared-uploads:/app/uploads:cached
+    shm_size: '2gb'
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  shared-uploads:
